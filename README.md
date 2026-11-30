@@ -1,17 +1,67 @@
-# calculator
+# Calculator
 
-A new Flutter project.
+A clean, modern calculator built with Flutter.
 
-## Getting Started
+Designed for a simple, intuitive calculation experience with a polished interface, carefully selected typography, and a custom visual identity.
 
-This project is a starting point for a Flutter application.
+### Prerequisites
 
-A few resources to get you started if this is your first Flutter project:
+- Flutter SDK
+- Dart SDK
+- Android Studio or another supported development environment
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Installation
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Clone the repository:
+
+```bash
+git clone https://github.com/USERNAME/REPOSITORY.git
+cd REPOSITORY
+```
+
+Install dependencies:
+
+```bash
+flutter pub get
+```
+
+Run the application:
+
+```bash
+flutter run
+```
+
+## Building
+
+Build a release APK:
+
+```bash
+flutter build apk --release
+```
+
+The APK will be available at:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+Build an Android App Bundle:
+
+```bash
+flutter build appbundle --release
+```
+
+## Tech Stack
+
+- [Flutter](https://flutter.dev/)
+- [Dart](https://dart.dev/)
+
+## Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+If you find a bug or have an idea for improvement, feel free to open an issue or submit a pull request.
+
+## License
+
+This project is currently not licensed for redistribution. A license may be added in a future release.

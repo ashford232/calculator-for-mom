@@ -15,8 +15,8 @@ Designed for a simple, intuitive calculation experience with a polished interfac
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/ashford232/calculator-for-mom.git
+cd calculator-for-mom
 ```
 
 Install dependencies:

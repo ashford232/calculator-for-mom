@@ -58,7 +58,7 @@ ThemeData _buildTheme(ColorScheme scheme) {
     useMaterial3: true,
     brightness: scheme.brightness,
     colorScheme: scheme,
-    fontFamily: 'SpaceMono',
+    fontFamily: 'IBMPlexMono',
     scaffoldBackgroundColor: scheme.surface,
 
     appBarTheme: AppBarTheme(

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:math_compute/base.dart';
 
@@ -164,11 +165,26 @@ class _AppViewState extends State<AppView> {
 
       body: Column(
         children: [
+          const SizedBox(height: 10),
+          SafeArea(
+            child: Center(
+              child: Column(
+                children: [
+                  Text("Made by"),
+                  Text(
+                    "Darlingstone",
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+          ),
           Expanded(
             child: Container(
               alignment: Alignment.bottomRight,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              child: TextField(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
+              child: CupertinoTextField(
+                padding: .symmetric(horizontal: 10, vertical: 15),
                 controller: controller,
                 focusNode: focusNode,
                 scrollController: scrollController,
@@ -185,27 +201,27 @@ class _AppViewState extends State<AppView> {
                   fontWeight: FontWeight.w500,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
-                decoration: const InputDecoration(
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  contentPadding: EdgeInsets.zero,
-                  isDense: true,
-                ),
+                // decoration: const InputDecoration(
+                //   border: InputBorder.none,
+                //   enabledBorder: InputBorder.none,
+                //   focusedBorder: InputBorder.none,
+                //   contentPadding: EdgeInsets.zero,
+                //   isDense: true,
+                // ),
               ),
             ),
           ),
           Container(
-            color: theme.colorScheme.surface,
-            padding: const EdgeInsets.all(16),
+            // color: theme.colorScheme.surface,
+            padding: const EdgeInsets.only(bottom: 14, right: 14, left: 14),
             child: GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
                 mainAxisSpacing: 8,
-                crossAxisSpacing: 0,
-                childAspectRatio: 1.15,
+                crossAxisSpacing: 8,
+                //    childAspectRatio: 1.15,
               ),
               itemCount: listKeys.length,
               itemBuilder: (context, index) {

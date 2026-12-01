@@ -15,6 +15,14 @@ class _AppViewState extends State<AppView> {
   final scrollController = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    controller.addListener(() {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
   void dispose() {
     controller.dispose();
     focusNode.dispose();
@@ -31,6 +39,17 @@ class _AppViewState extends State<AppView> {
         curve: Curves.easeOut,
       );
     });
+  }
+
+  double get _displayFontSize {
+    final length = controller.text.length;
+
+    if (length > 20) return 24;
+    if (length > 16) return 28;
+    if (length > 12) return 34;
+    if (length > 9) return 38;
+
+    return 42;
   }
 
   void _insertAtCursor(String token) {
@@ -197,6 +216,8 @@ class _AppViewState extends State<AppView> {
               cursorWidth: 2.5,
               style: baseStyle.copyWith(
                 fontWeight: FontWeight.w500,
+
+                fontSize: _displayFontSize,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
               decoration: const InputDecoration(

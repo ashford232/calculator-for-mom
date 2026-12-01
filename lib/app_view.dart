@@ -161,7 +161,7 @@ class _AppViewState extends State<AppView> {
         theme.textTheme.displayMedium ?? const TextStyle(fontSize: 42);
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.surfaceContainer,
+      backgroundColor: theme.colorScheme.surface,
 
       body: Column(
         children: [
@@ -170,51 +170,51 @@ class _AppViewState extends State<AppView> {
             child: Center(
               child: Column(
                 children: [
-                  Text("Made by"),
-                  Text(
-                    "Darlingstone",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                  Text("Made for"),
+                  Text("Marwu", style: TextStyle(fontWeight: FontWeight.bold)),
                 ],
               ),
             ),
           ),
-          Expanded(
-            child: Container(
-              alignment: Alignment.bottomRight,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
-              child: CupertinoTextField(
-                padding: .symmetric(horizontal: 10, vertical: 15),
-                controller: controller,
-                focusNode: focusNode,
-                scrollController: scrollController,
-                autofocus: true,
-                readOnly: true,
-                showCursor: true,
-                enableInteractiveSelection: true,
-                keyboardType: TextInputType.none,
-                textAlign: TextAlign.end,
-                maxLines: 1,
-                cursorColor: theme.colorScheme.primary,
-                cursorWidth: 2.5,
-                style: baseStyle.copyWith(
-                  fontWeight: FontWeight.w500,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-                // decoration: const InputDecoration(
-                //   border: InputBorder.none,
-                //   enabledBorder: InputBorder.none,
-                //   focusedBorder: InputBorder.none,
-                //   contentPadding: EdgeInsets.zero,
-                //   isDense: true,
-                // ),
+          const Spacer(),
+
+          Container(
+            alignment: Alignment.bottomRight,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
+            child: TextField(
+              //   padding: .symmetric(horizontal: 10, vertical: 15),
+              controller: controller,
+              focusNode: focusNode,
+              scrollController: scrollController,
+              autofocus: true,
+              readOnly: true,
+              showCursor: true,
+              enableInteractiveSelection: true,
+              keyboardType: TextInputType.none,
+              textAlign: TextAlign.end,
+              maxLines: 1,
+              cursorColor: theme.colorScheme.primary,
+              cursorWidth: 2.5,
+              style: baseStyle.copyWith(
+                fontWeight: FontWeight.w500,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
+                isDense: true,
+                isCollapsed: true,
               ),
             ),
           ),
+          const SizedBox(height: 14),
           Container(
             // color: theme.colorScheme.surface,
             padding: const EdgeInsets.only(bottom: 14, right: 14, left: 14),
             child: GridView.builder(
+              padding: .zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -252,11 +252,17 @@ class _AppViewState extends State<AppView> {
                   clipBehavior: Clip.antiAlias,
                   shape: ContinuousRectangleBorder(
                     borderRadius: BorderRadius.circular(50),
+                    side: BorderSide(
+                      color: theme.colorScheme.onSurface.withValues(
+                        alpha: 0.35,
+                      ),
+                    ),
                   ),
                   child: InkWell(
                     onTap: () {},
                     onTapDown: (_) => _handleKeyTap(key, keyName),
-                    splashFactory: InkRipple.splashFactory,
+                    splashFactory:
+                        InkSparkle.constantTurbulenceSeedSplashFactory,
                     child: FittedBox(
                       child: Container(
                         padding: const EdgeInsets.all(5),
@@ -285,6 +291,7 @@ class _AppViewState extends State<AppView> {
               },
             ),
           ),
+          const SizedBox(height: 14),
         ],
       ),
     );
@@ -310,6 +317,6 @@ final listKeys = [
   'plus',
   '00',
   '0',
-  '.',
+  '·',
   'equals',
 ];

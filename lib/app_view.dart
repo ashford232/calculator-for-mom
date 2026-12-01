@@ -11,12 +11,25 @@ class AppView extends StatefulWidget {
 class _AppViewState extends State<AppView> {
   final controller = TextEditingController();
   final focusNode = FocusNode();
+  final scrollController = ScrollController();
 
   @override
   void dispose() {
     controller.dispose();
     focusNode.dispose();
+    scrollController.dispose();
     super.dispose();
+  }
+
+  void _scrollToEnd() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!scrollController.hasClients) return;
+      scrollController.animateTo(
+        scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 100),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   void _insertAtCursor(String token) {
@@ -31,6 +44,7 @@ class _AppViewState extends State<AppView> {
       text: updated,
       selection: TextSelection.collapsed(offset: start + token.length),
     );
+    _scrollToEnd();
   }
 
   void _backspaceAtCursor() {
@@ -64,6 +78,7 @@ class _AppViewState extends State<AppView> {
         selection: TextSelection.collapsed(offset: selection.start - 1),
       );
     }
+    _scrollToEnd();
   }
 
   void _setResult(String output) {
@@ -71,6 +86,8 @@ class _AppViewState extends State<AppView> {
       text: output,
       selection: TextSelection.collapsed(offset: output.length),
     );
+
+    _scrollToEnd();
   }
 
   void _handleKeyTap(String key, String keyName) {
@@ -84,6 +101,7 @@ class _AppViewState extends State<AppView> {
 
     if (key == 'clear') {
       controller.clear();
+      _scrollToEnd();
       return;
     }
 
@@ -153,6 +171,7 @@ class _AppViewState extends State<AppView> {
               child: TextField(
                 controller: controller,
                 focusNode: focusNode,
+                scrollController: scrollController,
                 autofocus: true,
                 readOnly: true,
                 showCursor: true,
@@ -185,7 +204,7 @@ class _AppViewState extends State<AppView> {
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
                 mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
+                crossAxisSpacing: 0,
                 childAspectRatio: 1.15,
               ),
               itemCount: listKeys.length,
@@ -219,7 +238,9 @@ class _AppViewState extends State<AppView> {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: InkWell(
-                    onTap: () => _handleKeyTap(key, keyName),
+                    onTap: () {},
+                    onTapDown: (_) => _handleKeyTap(key, keyName),
+                    splashFactory: InkRipple.splashFactory,
                     child: FittedBox(
                       child: Container(
                         padding: const EdgeInsets.all(5),

@@ -260,7 +260,7 @@ class _AppViewState extends State<AppView> {
       _ => key,
     };
 
-    final labelSize = (buttonSize * 0.36).clamp(18.0, 34.0);
+    final labelSize = (buttonSize * 0.30).clamp(14.0, 28.0);
 
     return Material(
       color: key == 'equals' ? theme.colorScheme.primary : null,
@@ -308,22 +308,27 @@ class _AppViewState extends State<AppView> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final totalWidth = constraints.maxWidth;
-        final totalHeight = constraints.maxHeight;
+        final horizontalPadding = 14.0;
+        final usableWidth = constraints.maxWidth - (horizontalPadding * 2);
+        final cellWidth = (usableWidth - spacing * (cols - 1)) / cols;
 
-        final cellWidth = (totalWidth - spacing * (cols - 1)) / cols;
-        final cellHeight = (totalHeight - spacing * (rows - 1)) / rows;
-        final tileExtent = cellWidth < cellHeight ? cellWidth : cellHeight;
+        // Cap height per button so it never turns into a tall rectangle
+        final maxRowHeight = constraints.maxHeight.isFinite
+            ? (constraints.maxHeight - 16 - spacing * (rows - 1)) / rows
+            : cellWidth;
+        final rowHeight = cellWidth < maxRowHeight ? cellWidth : maxRowHeight;
 
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: List.generate(rows, (rowIndex) {
-              return Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    bottom: rowIndex < rows - 1 ? spacing : 0,
-                  ),
+              return Padding(
+                padding: EdgeInsets.only(
+                  bottom: rowIndex < rows - 1 ? spacing : 0,
+                ),
+                child: SizedBox(
+                  height: rowHeight,
                   child: Row(
                     children: List.generate(cols, (colIndex) {
                       final key = listKeys[rowIndex * cols + colIndex];
@@ -332,7 +337,7 @@ class _AppViewState extends State<AppView> {
                           padding: EdgeInsets.only(
                             right: colIndex < cols - 1 ? spacing : 0,
                           ),
-                          child: _buildKeyButton(context, key, tileExtent),
+                          child: _buildKeyButton(context, key, rowHeight),
                         ),
                       );
                     }),
@@ -397,17 +402,13 @@ class _AppViewState extends State<AppView> {
                 constraints: BoxConstraints(maxWidth: maxPortraitWidth),
                 child: Column(
                   children: [
-                    const SizedBox(height: 10),
-                    _buildHeader(context, compact: false),
-                    Expanded(
-                      flex: 2,
-                      child: _buildDisplay(
-                        context,
-                        maxWidth: maxPortraitWidth,
-                        isLandscape: false,
-                      ),
+                    const Spacer(),
+                    _buildDisplay(
+                      context,
+                      maxWidth: maxPortraitWidth,
+                      isLandscape: false,
                     ),
-                    Expanded(flex: 5, child: _buildKeypad(context)),
+                    _buildKeypad(context),
                     const SizedBox(height: 8),
                   ],
                 ),
